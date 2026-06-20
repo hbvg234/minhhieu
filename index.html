@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khoảnh Khắc — Bảng ghim kỷ niệm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-frame="classic">
+
+<!-- ===== MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ ===== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-box">
+    <div class="auth-logo"><span class="dot"></span>Khoảnh Khắc</div>
+    <div class="auth-tagline">Bảng ghim những khoảnh khắc đáng nhớ</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" data-tab="login">Đăng nhập</button>
+      <button class="auth-tab" id="tabRegister" data-tab="register">Đăng ký</button>
+    </div>
+
+    <!-- Form đăng nhập -->
+    <div class="auth-form" id="formLogin">
+      <label for="loginUser">Tên tài khoản</label>
+      <input type="text" id="loginUser" placeholder="Nhập tên tài khoản" autocomplete="username">
+      <label for="loginPass">Mật khẩu</label>
+      <input type="password" id="loginPass" placeholder="Nhập mật khẩu" autocomplete="current-password">
+      <div class="auth-error" id="loginError"></div>
+      <button class="auth-submit-btn" id="loginBtn">Đăng nhập</button>
+    </div>
+
+    <!-- Form đăng ký -->
+    <div class="auth-form" id="formRegister" style="display:none">
+      <label for="regUser">Tên tài khoản <span class="required-mark">*</span></label>
+      <input type="text" id="regUser" placeholder="Chỉ chữ, số, dấu gạch dưới" autocomplete="username">
+      <label for="regPass">Mật khẩu <span class="required-mark">*</span></label>
+      <input type="password" id="regPass" placeholder="Tối thiểu 4 ký tự" autocomplete="new-password">
+      <label for="regPass2">Xác nhận mật khẩu <span class="required-mark">*</span></label>
+      <input type="password" id="regPass2" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+      <div class="auth-error" id="regError"></div>
+      <button class="auth-submit-btn" id="registerBtn">Tạo tài khoản</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ỨNG DỤNG CHÍNH ===== -->
+<div class="app-wrap" id="appWrap" style="display:none">
+
+<header>
+  <div>
+    <div class="logo"><span class="dot"></span>Khoảnh Khắc</div>
+    <div class="tagline">Bảng ghim những ảnh đáng nhớ</div>
+  </div>
+  <div class="header-actions">
+    <div class="toolbar">
+      <button class="toolbar-btn home-btn" id="homeBtn">🏠 Trang chủ</button>
+      <div class="menu-dropdown">
+        <button class="toolbar-btn" id="menuToggleBtn">☰ Menu</button>
+        <div class="menu-dropdown-content" id="menuDropdown">
+          <button id="menuHomeBtn">🏠 Trang chủ</button>
+          <button id="menuProfileBtn">👤 Hồ sơ</button>
+          <button id="menuNewAlbumBtn">📁 Album mới</button>
+          <button id="menuClearBtn">🗑️ Xóa toàn bộ dữ liệu</button>
+          <div style="height:1px;background:#e3dac6;margin:4px 0;"></div>
+          <button id="menuLogoutBtn">🚪 Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+    <div class="user-badge" id="userBadge"></div>
+    <div class="frame-edit-wrap">
+      <button class="frame-edit-btn" id="frameEditBtn" aria-haspopup="true">🖼 Sửa khung</button>
+      <div class="frame-panel" id="framePanel">
+        <div class="frame-panel-title">Kiểu khung ảnh (30 loại)</div>
+      </div>
+    </div>
+    <button class="new-post-btn" id="openModalBtn">+ Đăng ảnh</button>
+  </div>
+</header>
+
+<div class="album-bar" id="albumBar"></div>
+
+<div class="board-wrap">
+  <div class="feed" id="feed"></div>
+  <div class="empty-state" id="emptyState">
+    <h2>Bảng ghim còn trống...</h2>
+    <p>NHẤN "+ ĐĂNG ẢNH" ĐỂ GHIM TẤM ẢNH ĐẦU TIÊN</p>
+  </div>
+</div>
+
+<footer>Dữ liệu được lưu riêng cho từng tài khoản trên trình duyệt này.</footer>
+
+</div><!-- /app-wrap -->
+
+<!-- ===== TRANG HỒ SƠ ===== -->
+<div class="profile-screen" id="profileScreen" style="display:none">
+  <div class="profile-header">
+    <button class="profile-back-btn" id="profileBackBtn">← Quay lại</button>
+    <div class="profile-brand"><span class="dot"></span>Khoảnh Khắc</div>
+  </div>
+  <div class="profile-body">
+    <h2 class="profile-title">Hồ sơ cá nhân</h2>
+
+    <!-- Avatar -->
+    <div class="profile-avatar-section">
+      <div class="profile-avatar-wrap" id="profileAvatarWrap">
+        <img id="profileAvatarImg" src="" alt="Avatar" style="display:none">
+        <span class="profile-avatar-default" id="profileAvatarDefault">👤</span>
+      </div>
+      <button class="profile-change-avatar-btn" id="profileChangeAvatarBtn">📷 Đổi avatar</button>
+      <input type="file" id="avatarFileInput" accept="image/*,.gif" style="display:none">
+      <div class="profile-avatar-hint">Hình ảnh hoặc GIF · tối đa 10MB</div>
+    </div>
+
+    <!-- Thông tin tài khoản -->
+    <div class="profile-card">
+      <div class="profile-field">
+        <div class="profile-field-label">Tên tài khoản</div>
+        <div class="profile-field-value" id="profileUsername"></div>
+      </div>
+
+      <div class="profile-field">
+        <div class="profile-field-label">Mật khẩu</div>
+        <div class="profile-password-row">
+          <span class="profile-field-value" id="profilePasswordDisplay">●●●●●●●●</span>
+          <button class="profile-action-btn" id="profileViewPassBtn">👁 Xem</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Đổi mật khẩu -->
+    <button class="profile-change-pass-btn" id="profileChangePassBtn">🔐 Đổi mật khẩu</button>
+
+    <div class="profile-change-pass-form" id="profileChangePassForm" style="display:none">
+      <label>Mật khẩu hiện tại <span class="required-mark">*</span></label>
+      <input type="password" id="profileCurrPass" placeholder="Nhập mật khẩu hiện tại" autocomplete="current-password">
+      <label>Mật khẩu mới <span class="required-mark">*</span></label>
+      <input type="password" id="profileNewPass" placeholder="Tối thiểu 4 ký tự" autocomplete="new-password">
+      <label>Xác nhận mật khẩu mới <span class="required-mark">*</span></label>
+      <input type="password" id="profileNewPass2" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+      <div class="profile-form-error" id="profilePassError"></div>
+      <div class="profile-form-btns">
+        <button class="profile-save-btn" id="profileSavePassBtn">Lưu thay đổi</button>
+        <button class="profile-cancel-btn" id="profileCancelPassBtn">Hủy</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal đăng ảnh -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close-btn" id="closeModalBtn" aria-label="Đóng">✕</button>
+    <h3>Ghim ảnh mới</h3>
+    <div class="sub">Chia sẻ một khoảnh khắc của bạn</div>
+    <div class="drop-zone" id="dropZone">
+      <div id="dropZoneText">Kéo ảnh vào đây, hoặc bấm để chọn file</div>
+      <img id="preview" style="display:none;">
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none;">
+    <label for="nameInput">Tên hiển thị <span class="required-mark">*</span></label>
+    <input type="text" id="nameInput" placeholder="VD: Thanh Hiền" required>
+    <div class="field-error" id="nameError">Vui lòng nhập tên hiển thị.</div>
+    <label for="captionInput">Chú thích <span class="required-mark">*</span></label>
+    <textarea id="captionInput" rows="2" placeholder="Viết vài dòng về khoảnh khắc này..." required></textarea>
+    <div class="field-error" id="captionError">Vui lòng viết chú thích cho ảnh.</div>
+    <label for="albumSelect">Album</label>
+    <div class="album-select-row">
+      <select id="albumSelect"></select>
+      <button type="button" class="album-add-btn" id="albumAddBtn" title="Tạo album mới">+</button>
+    </div>
+    <button class="submit-btn" id="submitBtn" disabled>Ghim lên bảng</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
